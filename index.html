@@ -11,6 +11,7 @@ main{max-width:32rem;margin:auto;padding:24px 16px}h1{line-height:1.15}p,small{c
 input,textarea,button{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid #8893ad;margin-top:8px}
 button{background:#2447d8;color:#fff;border:0;font-weight:700}
 .kartu{background:var(--card);border-radius:12px;padding:14px;margin-top:12px;overflow-wrap:anywhere}
+.merah{border:3px solid #d93025;background:rgba(217,48,37,.2)}
 img{width:80px;border-radius:50%}
 </style></head><body><main>
 <small>CekHB</small>
@@ -35,11 +36,12 @@ $("#cari").onsubmit=async e=>{
   try{
     const r=await fetch("/api/cek?u="+encodeURIComponent($("#q").value.trim())),d=await r.json();
     if(!r.ok){h.textContent=d.error;return}
-    const k=el("div","","kartu");
+    const ada=d.laporan.length>0;
+    const k=el("div","",ada?"kartu merah":"kartu");
     if(d.avatar){const i=el("img");i.src=d.avatar;i.alt="Avatar "+d.name;k.append(i)}
-    k.append(el("h3",d.display+" (@"+d.name+")"),el("strong",d.laporan.length?d.laporan.length+" laporan terverifikasi":"Belum ada laporan. Bukan jaminan aman."));
+    k.append(el("h3",d.display+" (@"+d.name+")"),el("strong",ada?"⚠️ "+d.laporan.length+" laporan terverifikasi":"Belum ada laporan. Bukan jaminan aman."));
     h.replaceChildren(k);
-    d.laporan.forEach(l=>{const c=el("div","","kartu"),a=el("a","Lihat bukti");if(l.bukti.startsWith("https://"))a.href=l.bukti;a.rel="noopener";a.target="_blank";c.append(el("div",l.kronologi),a);h.append(c)});
+    d.laporan.forEach(l=>{const c=el("div","","kartu merah"),a=el("a","Lihat bukti");if(l.bukti.startsWith("https://"))a.href=l.bukti;a.rel="noopener";a.target="_blank";c.append(el("div",l.kronologi),a);h.append(c)});
   }catch{h.textContent="Gagal terhubung. Coba lagi."}
 };
 $("#lapor").onsubmit=async e=>{
