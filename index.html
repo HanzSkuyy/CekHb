@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CekHB - cek akun Roblox</title>
+<meta name="theme-color" content="#2447d8">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f6,#10172a);--card:light-dark(#fff,#1a233b);--mut:light-dark(#56617a,#a3adc6)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:32rem;margin:auto;padding:24px 16px}h1{line-height:1.15}p,small{color:var(--mut)}
+input,textarea,button{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid #8893ad;margin-top:8px}
+button{background:#2447d8;color:#fff;border:0;font-weight:700}
+.kartu{background:var(--card);border-radius:12px;padding:14px;margin-top:12px;overflow-wrap:anywhere}
+img{width:80px;border-radius:50%}
+</style></head><body><main>
+<small>CekHB</small>
+<h1>Cek akun dulu sebelum transaksi.</h1>
+<form id="cari"><input id="q" placeholder="Username Roblox" required aria-label="Username Roblox"><button>Cek akun</button></form>
+<div id="hasil" aria-live="polite"></div>
+<h2>Lapor hackback</h2>
+<form id="lapor">
+<input name="username" placeholder="Username pelaku" required aria-label="Username pelaku">
+<textarea name="kronologi" rows="3" minlength="20" maxlength="500" placeholder="Kronologi kejadian" required aria-label="Kronologi"></textarea>
+<input name="bukti" type="url" placeholder="Link bukti (https://…)" required aria-label="Link bukti">
+<button>Kirim laporan</button>
+<p id="st" aria-live="polite">Laporan diperiksa admin sebelum tampil.</p>
+</form>
+<p>Data berasal dari laporan komunitas dan bisa belum lengkap.</p>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x||"";if(c)e.className=c;return e};
+$("#cari").onsubmit=async e=>{
+  e.preventDefault();const h=$("#hasil");h.textContent="Mengecek…";
+  try{
+    const r=await fetch("/api/cek?u="+encodeURIComponent($("#q").value.trim())),d=await r.json();
+    if(!r.ok){h.textContent=d.error;return}
+    const k=el("div","","kartu");
+    if(d.avatar){const i=el("img");i.src=d.avatar;i.alt="Avatar "+d.name;k.append(i)}
+    k.append(el("h3",d.display+" (@"+d.name+")"),el("strong",d.laporan.length?d.laporan.length+" laporan terverifikasi":"Belum ada laporan. Bukan jaminan aman."));
+    h.replaceChildren(k);
+    d.laporan.forEach(l=>{const c=el("div","","kartu"),a=el("a","Lihat bukti");if(l.bukti.startsWith("https://"))a.href=l.bukti;a.rel="noopener";a.target="_blank";c.append(el("div",l.kronologi),a);h.append(c)});
+  }catch{h.textContent="Gagal terhubung. Coba lagi."}
+};
+$("#lapor").onsubmit=async e=>{
+  e.preventDefault();const f=e.target,s=$("#st"),b=f.querySelector("button");b.disabled=true;s.textContent="Mengirim…";
+  try{
+    const r=await fetch("/api/lapor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+    const d=await r.json();
+    s.textContent=r.ok?"Laporan terkirim, menunggu verifikasi.":d.error;if(r.ok)f.reset();
+  }catch{s.textContent="Gagal terhubung. Coba lagi."}
+  b.disabled=false;
+};
+</script></body></html>
