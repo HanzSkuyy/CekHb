@@ -1,56 +1,60 @@
 <!doctype html>
 <html lang="id"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CekHB - cek akun Roblox</title>
-<meta name="theme-color" content="#2447d8">
+<title>CekHB by Hanz</title>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef1f6,#10172a);--card:light-dark(#fff,#1a233b);--mut:light-dark(#56617a,#a3adc6)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui,sans-serif}
-main{max-width:32rem;margin:auto;padding:24px 16px}h1{line-height:1.15}p,small{color:var(--mut)}
-input,textarea,button{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid #8893ad;margin-top:8px}
-button{background:#2447d8;color:#fff;border:0;font-weight:700}
-.kartu{background:var(--card);border-radius:12px;padding:14px;margin-top:12px;overflow-wrap:anywhere}
-.merah{border:3px solid #d93025;background:rgba(217,48,37,.2)}
-img{width:80px;border-radius:50%}
+*{box-sizing:border-box}
+body{margin:0;background:#f4eee6;color:#241f2b;font:16px/1.5 system-ui,sans-serif}
+main{max-width:30rem;margin:auto;padding:16px}
+header{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid #ddd2c4}
+header img{width:48px}header b{flex:1;letter-spacing:2px;line-height:1.2}
+header b span,h1 span{color:#6d3fc4}
+h1{text-align:center;font-size:2.4rem;line-height:1.1;margin:36px 0 0}
+p{text-align:center;color:#6f6678}
+.kotak,.kartu{background:#fffcf7;border:1px solid #ddd2c4;border-radius:22px;padding:14px;margin-top:16px;overflow-wrap:anywhere}
+input{width:100%;border:0;background:none;color:inherit;font:inherit;padding:14px}
+button,.wa{display:block;width:100%;border:0;border-radius:16px;padding:15px;background:#2a2333;color:#fff;font:700 15px system-ui;text-align:center;text-decoration:none}
+header button{width:auto;padding:9px 14px;border-radius:99px;font-size:12px}
+.wa{background:#2f4a38;margin-top:14px}
+.atas{display:flex;gap:12px;align-items:center}
+.atas img{width:72px;border-radius:18px;background:#eee3d8}
+.atas div{flex:1;min-width:0}.atas h2{margin:0;font-size:1.3rem}.atas small{display:block;color:#857b8c}
+.atas a{border:1px solid #ddd2c4;border-radius:12px;padding:8px 10px;color:#6d3fc4;text-decoration:none;font-weight:700}
+.status{border:2px solid #c4d8c8;background:#ecf4ec;color:#38603f;border-radius:18px;padding:14px;margin-top:14px}
+.status.merah{border-color:#d93025;background:#fde5e3;color:#a1160c}
+.kecil{font-size:14px;text-align:left}
 </style></head><body><main>
-<small>CekHB</small>
-<h1>Cek akun dulu sebelum transaksi.</h1>
-<form id="cari"><input id="q" placeholder="Username Roblox" required aria-label="Username Roblox"><button>Cek akun</button></form>
-<div id="hasil" aria-live="polite"></div>
-<h2>Lapor hackback</h2>
-<form id="lapor">
-<input name="username" placeholder="Username pelaku" required aria-label="Username pelaku">
-<textarea name="kronologi" rows="3" minlength="20" maxlength="500" placeholder="Kronologi kejadian" required aria-label="Kronologi"></textarea>
-<input name="bukti" type="url" placeholder="Link bukti (https://…)" required aria-label="Link bukti">
-<button>Kirim laporan</button>
-<p id="st" aria-live="polite">Laporan diperiksa admin sebelum tampil.</p>
+<header><img src="icon.svg" alt=""><b>CEKHB<br><span>BY HANZ</span></b><button id="pasang">↓ INSTALL</button></header>
+<h1>Periksa akun sebelum <span>melakukan transaksi.</span></h1>
+<p>Kumpulan laporan dari komunitas Roblox.</p>
+<form id="cari" class="kotak">
+<input id="q" placeholder="Masukkan username Roblox…" required aria-label="Username Roblox">
+<button>CEK AKUN →</button>
 </form>
-<p>Data berasal dari laporan komunitas dan bisa belum lengkap.</p>
+<div id="hasil" aria-live="polite"></div>
+<p>Data bisa belum lengkap. Pakai sebagai referensi tambahan.</p>
 </main>
 <script>
+const WA="6285719444457";
 const $=s=>document.querySelector(s);
 const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x||"";if(c)e.className=c;return e};
+const link=(t,url,c)=>{const a=el("a",t,c);a.href=url;a.target="_blank";a.rel="noopener";return a};
+let prompt_;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompt_=e});
+$("#pasang").onclick=()=>prompt_?prompt_.prompt():alert("Buka menu ⋮ di Chrome, lalu pilih Tambahkan ke layar utama.");
 $("#cari").onsubmit=async e=>{
   e.preventDefault();const h=$("#hasil");h.textContent="Mengecek…";
   try{
     const r=await fetch("/api/cek?u="+encodeURIComponent($("#q").value.trim())),d=await r.json();
     if(!r.ok){h.textContent=d.error;return}
-    const ada=d.laporan.length>0;
-    const k=el("div","",ada?"kartu merah":"kartu");
-    if(d.avatar){const i=el("img");i.src=d.avatar;i.alt="Avatar "+d.name;k.append(i)}
-    k.append(el("h3",d.display+" (@"+d.name+")"),el("strong",ada?"⚠️ "+d.laporan.length+" laporan terverifikasi":"Belum ada laporan. Bukan jaminan aman."));
-    h.replaceChildren(k);
-    d.laporan.forEach(l=>{const c=el("div","","kartu merah"),a=el("a","Lihat bukti");if(l.bukti.startsWith("https://"))a.href=l.bukti;a.rel="noopener";a.target="_blank";c.append(el("div",l.kronologi),a);h.append(c)});
-  }catch{h.textContent="Gagal terhubung. Coba lagi."}
-};
-$("#lapor").onsubmit=async e=>{
-  e.preventDefault();const f=e.target,s=$("#st"),b=f.querySelector("button");b.disabled=true;s.textContent="Mengirim…";
-  try{
-    const r=await fetch("/api/lapor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
-    const d=await r.json();
-    s.textContent=r.ok?"Laporan terkirim, menunggu verifikasi.":d.error;if(r.ok)f.reset();
-  }catch{s.textContent="Gagal terhubung. Coba lagi."}
-  b.disabled=false;
-};
-</script></body></html>
+    const n=d.laporan.length;
+    const k=el("div","","kartu"),atas=el("div","","atas"),info=el("div");
+    if(d.avatar){const i=el("img");i.src=d.avatar;i.alt="";atas.append(i)}
+    info.append(el("h2",d.display),el("small","@"+d.name),el("small","USER ID · "+d.id));
+    atas.append(info,link("Profil ↗","https://www.roblox.com/users/"+d.id+"/profile"));
+    const s=el("div","","status"+(n?" merah":""));
+    s.append(el("strong",n?"⚠️ ADA "+n+" LAPORAN":"✓ BELUM ADA LAPORAN"),el("div",n?"Hati-hati, cek dulu buktinya di bawah.":"Belum ditemukan laporan pada database ini."));
+    k.append(atas,s);
+    d.laporan.forEach(l=>{const x=el("div","","status merah");x.append(el("div",l.kronologi));if(l.bukti.startsWith("https://"))x.append(link("Lihat bukti",l.bukti));k.append(x)});
+    const teks="Halo Admin, saya ingin mengirim laporan terkait akun Roblox.\n\nUsern
