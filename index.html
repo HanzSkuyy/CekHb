@@ -2,30 +2,32 @@
 <html lang="id"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CekHB by Hanz</title>
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="IMG-20261215-WA0074.jpg">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4eee6;color:#241f2b;font:16px/1.5 system-ui,sans-serif}
+html{background:#000}
+body{margin:0;min-height:100vh;background:linear-gradient(#000,#1c0b36 45%,#4c1d95);color:#fff;font:16px/1.5 system-ui,sans-serif}
 main{max-width:30rem;margin:auto;padding:16px}
-header{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid #ddd2c4}
+header{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid #3b2a5c}
 header img{width:48px;height:48px;object-fit:cover;border-radius:12px}header b{flex:1;letter-spacing:2px;line-height:1.2}
-header b span,h1 span{color:#6d3fc4}
-.banner{display:block;width:100%;border-radius:18px;margin-top:16px}
+header b span,h1 span{color:#b794f6}
+#banner{display:block;width:100%;border-radius:14px;margin-top:16px}
 h1{text-align:center;font-size:2.4rem;line-height:1.1;margin:28px 0 0}
-p{text-align:center;color:#6f6678}
-.kotak,.kartu{background:#fffcf7;border:1px solid #ddd2c4;border-radius:22px;padding:14px;margin-top:16px;overflow-wrap:anywhere}
-input{width:100%;border:0;background:none;color:inherit;font:inherit;padding:14px}
-button,.tombol{display:block;width:100%;border:0;border-radius:16px;padding:15px;background:#2a2333;color:#fff;font:700 15px system-ui;text-align:center;text-decoration:none;margin-top:10px}
+p{text-align:center;color:#c9c0da}
+.kotak,.kartu{background:#150d24;border:1px solid #3b2a5c;border-radius:22px;padding:14px;margin-top:16px;overflow-wrap:anywhere}
+input{width:100%;border:0;background:none;color:#fff;font:inherit;padding:14px}
+button,.tombol{display:block;width:100%;border:0;border-radius:16px;padding:15px;background:#6d28d9;color:#fff;font:700 15px system-ui;text-align:center;text-decoration:none;margin-top:10px}
 header button{width:auto;margin:0;padding:9px 14px;border-radius:99px;font-size:12px}
-.hijau{background:#2f4a38}
+.hijau{background:#166534}
+a{color:#c4a5fa}
 .atas{display:flex;gap:12px;align-items:center}
-.atas img{width:72px;border-radius:18px;background:#eee3d8}
-.atas div{flex:1;min-width:0}.atas h2{margin:0;font-size:1.3rem}.atas small{display:block;color:#857b8c}
-.status{border:2px solid #c4d8c8;background:#ecf4ec;color:#38603f;border-radius:18px;padding:14px;margin-top:14px}
-.merah{border-color:#d93025;background:#fde5e3;color:#a1160c}
+.atas img{width:72px;border-radius:18px;background:#2a1d42}
+.atas div{flex:1;min-width:0}.atas h2{margin:0;font-size:1.3rem}.atas small{display:block;color:#a99cc2}
+.status{border:2px solid #2f6b45;background:#10281a;color:#a7e3bb;border-radius:18px;padding:14px;margin-top:14px}
+.merah{border-color:#ef4444;background:#3a0d0d;color:#fecaca}
 </style></head><body><main>
 <header><img src="IMG-20261215-WA0074.jpg" alt="Logo"><b>CEKHB<br><span>BY HANZ</span></b><button id="pasang">↓ INSTALL</button></header>
-<img class="banner" src="IMG-20261215-WA0074.jpg" alt="Banner Hanz Skuyy">
+<img id="banner" alt="Banner Hanz Skuyy" hidden>
 <h1>Periksa akun sebelum <span>melakukan transaksi.</span></h1>
 <p>Kumpulan laporan dari komunitas Roblox.</p>
 <form id="cari" class="kotak">
@@ -34,13 +36,17 @@ header button{width:auto;margin:0;padding:9px 14px;border-radius:99px;font-size:
 </form>
 <div id="hasil" aria-live="polite"></div>
 <p>Data bisa belum lengkap. Pakai sebagai referensi tambahan.</p>
-<div id="sosmed" class="kotak"><p>Ikuti Hanz Store</p></div>
+<div id="sosmed" class="kotak"><p>TENTANG Hanz Skuyy</p></div>
 </main>
 <script>
 const WA="6285719444457";
 const $=s=>document.querySelector(s);
 const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x||"";if(c)e.className=c;return e};
 const link=(t,url,c)=>{const a=el("a",t,c);a.href=url;a.target="_blank";a.rel="noopener";return a};
+fetch("https://api.github.com/repos/HanzSkuyy/CekHb/contents").then(r=>r.json()).then(f=>{
+  const g=f.find(x=>/\.(jpe?g|png)$/i.test(x.name)&&x.name!=="IMG-20261215-WA0074.jpg");
+  if(g){$("#banner").src=encodeURIComponent(g.name);$("#banner").hidden=false}
+}).catch(()=>{});
 [["SALURAN WHATSAPP","https://whatsapp.com/channel/0029Vb35x890VycMegi3YM1b"],["LINKTREE","https://linktr.ee/HanzStoreRill"],["TIKTOK","https://www.tiktok.com/@hanzskuyy13"]].forEach(([t,u])=>$("#sosmed").append(link(t,u,"tombol")));
 let prompt_;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompt_=e});
