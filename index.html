@@ -8,24 +8,24 @@
 body{margin:0;background:#f4eee6;color:#241f2b;font:16px/1.5 system-ui,sans-serif}
 main{max-width:30rem;margin:auto;padding:16px}
 header{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid #ddd2c4}
-header img{width:48px}header b{flex:1;letter-spacing:2px;line-height:1.2}
+header img{width:48px;height:48px;object-fit:cover;border-radius:12px}header b{flex:1;letter-spacing:2px;line-height:1.2}
 header b span,h1 span{color:#6d3fc4}
-h1{text-align:center;font-size:2.4rem;line-height:1.1;margin:36px 0 0}
+.banner{display:block;width:100%;border-radius:18px;margin-top:16px}
+h1{text-align:center;font-size:2.4rem;line-height:1.1;margin:28px 0 0}
 p{text-align:center;color:#6f6678}
 .kotak,.kartu{background:#fffcf7;border:1px solid #ddd2c4;border-radius:22px;padding:14px;margin-top:16px;overflow-wrap:anywhere}
 input{width:100%;border:0;background:none;color:inherit;font:inherit;padding:14px}
-button,.wa{display:block;width:100%;border:0;border-radius:16px;padding:15px;background:#2a2333;color:#fff;font:700 15px system-ui;text-align:center;text-decoration:none}
-header button{width:auto;padding:9px 14px;border-radius:99px;font-size:12px}
-.wa{background:#2f4a38;margin-top:14px}
+button,.tombol{display:block;width:100%;border:0;border-radius:16px;padding:15px;background:#2a2333;color:#fff;font:700 15px system-ui;text-align:center;text-decoration:none;margin-top:10px}
+header button{width:auto;margin:0;padding:9px 14px;border-radius:99px;font-size:12px}
+.hijau{background:#2f4a38}
 .atas{display:flex;gap:12px;align-items:center}
 .atas img{width:72px;border-radius:18px;background:#eee3d8}
 .atas div{flex:1;min-width:0}.atas h2{margin:0;font-size:1.3rem}.atas small{display:block;color:#857b8c}
-.atas a{border:1px solid #ddd2c4;border-radius:12px;padding:8px 10px;color:#6d3fc4;text-decoration:none;font-weight:700}
 .status{border:2px solid #c4d8c8;background:#ecf4ec;color:#38603f;border-radius:18px;padding:14px;margin-top:14px}
-.status.merah{border-color:#d93025;background:#fde5e3;color:#a1160c}
-.kecil{font-size:14px;text-align:left}
+.merah{border-color:#d93025;background:#fde5e3;color:#a1160c}
 </style></head><body><main>
-<header><img src="icon.svg" alt=""><b>CEKHB<br><span>BY HANZ</span></b><button id="pasang">↓ INSTALL</button></header>
+<header><img src="IMG-20261215-WA0074.jpg" alt="Logo"><b>CEKHB<br><span>BY HANZ</span></b><button id="pasang">↓ INSTALL</button></header>
+<img class="banner" src="IMG-20261215-WA0074.jpg" alt="Banner Hanz Skuyy">
 <h1>Periksa akun sebelum <span>melakukan transaksi.</span></h1>
 <p>Kumpulan laporan dari komunitas Roblox.</p>
 <form id="cari" class="kotak">
@@ -34,12 +34,14 @@ header button{width:auto;padding:9px 14px;border-radius:99px;font-size:12px}
 </form>
 <div id="hasil" aria-live="polite"></div>
 <p>Data bisa belum lengkap. Pakai sebagai referensi tambahan.</p>
+<div id="sosmed" class="kotak"><p>Ikuti Hanz Store</p></div>
 </main>
 <script>
 const WA="6285719444457";
 const $=s=>document.querySelector(s);
 const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x||"";if(c)e.className=c;return e};
 const link=(t,url,c)=>{const a=el("a",t,c);a.href=url;a.target="_blank";a.rel="noopener";return a};
+[["SALURAN WHATSAPP","https://whatsapp.com/channel/0029Vb35x890VycMegi3YM1b"],["LINKTREE","https://linktr.ee/HanzStoreRill"],["TIKTOK","https://www.tiktok.com/@hanzskuyy13"]].forEach(([t,u])=>$("#sosmed").append(link(t,u,"tombol")));
 let prompt_;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompt_=e});
 $("#pasang").onclick=()=>prompt_?prompt_.prompt():alert("Buka menu ⋮ di Chrome, lalu pilih Tambahkan ke layar utama.");
@@ -53,12 +55,10 @@ $("#cari").onsubmit=async e=>{
     if(d.avatar){const i=el("img");i.src=d.avatar;i.alt="";atas.append(i)}
     info.append(el("h2",d.display),el("small","@"+d.name),el("small","USER ID · "+d.id));
     atas.append(info,link("Profil ↗","https://www.roblox.com/users/"+d.id+"/profile"));
-    const s=el("div","","status"+(n?" merah":""));
-    s.append(el("strong",n?"⚠️ ADA "+n+" LAPORAN":"✓ BELUM ADA LAPORAN"),el("div",n?"Hati-hati, cek dulu buktinya di bawah.":"Belum ditemukan laporan pada database ini."));
-    k.append(atas,s);
+    k.append(atas,el("div",n?"⚠️ ADA "+n+" LAPORAN":"✓ BELUM ADA LAPORAN","status"+(n?" merah":"")));
     d.laporan.forEach(l=>{const x=el("div","","status merah");x.append(el("div",l.kronologi));if(l.bukti.startsWith("https://"))x.append(link("Lihat bukti",l.bukti));k.append(x)});
     const teks="Halo Admin, saya ingin mengirim laporan terkait akun Roblox.\n\nUsername: "+d.name+"\nDisplay Name: "+d.display+"\nUser ID: "+d.id+"\n\nKronologi:\n\nBukti (screenshot):";
-    k.append(el("p","Belum ada laporan bukan jaminan akun aman. Selalu cek bukti dan transaksi dengan hati-hati.","kecil"),link("LAPORKAN VIA WHATSAPP","https://wa.me/"+WA+"?text="+encodeURIComponent(teks),"wa"));
+    k.append(link("LAPORKAN VIA WHATSAPP","https://wa.me/"+WA+"?text="+encodeURIComponent(teks),"tombol hijau"));
     h.replaceChildren(k);
   }catch{h.textContent="Gagal terhubung. Coba lagi."}
 };
