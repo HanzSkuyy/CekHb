@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CekHB by Hanz</title>
+<title>Cek Roblox Hb by Hanz Skuyy</title>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="IMG-20261215-WA0074.jpg">
 <style>
 *{box-sizing:border-box}
@@ -36,7 +36,7 @@ a{color:#c4a5fa}
 </form>
 <div id="hasil" aria-live="polite"></div>
 <p>Data bisa belum lengkap. Pakai sebagai referensi tambahan.</p>
-<div id="sosmed" class="kotak"><p>TENTANG Hanz Skuyy</p></div>
+<div id="sosmed" class="kotak"><p>ALL TENTANG Hanz Skuyy</p></div>
 </main>
 <script>
 const WA="6285719444457";
@@ -47,7 +47,7 @@ fetch("https://api.github.com/repos/HanzSkuyy/CekHb/contents").then(r=>r.json())
   const g=f.find(x=>/\.(jpe?g|png)$/i.test(x.name)&&x.name!=="IMG-20261215-WA0074.jpg");
   if(g){$("#banner").src=encodeURIComponent(g.name);$("#banner").hidden=false}
 }).catch(()=>{});
-[["SALURAN WHATSAPP","https://whatsapp.com/channel/0029Vb35x890VycMegi3YM1b"],["LINKTREE","https://linktr.ee/HanzStoreRill"],["TIKTOK","https://www.tiktok.com/@hanzskuyy13"]].forEach(([t,u])=>$("#sosmed").append(link(t,u,"tombol")));
+[["SALURAN HanzSkuy","https://whatsapp.com/channel/0029Vb35x890VycMegi3YM1b"],["LINKTREE","https://linktr.ee/HanzStoreRill"],["TIKTOK","https://www.tiktok.com/@hanzskuyy13"]].forEach(([t,u])=>$("#sosmed").append(link(t,u,"tombol")));
 let prompt_;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompt_=e});
 $("#pasang").onclick=()=>prompt_?prompt_.prompt():alert("Buka menu ⋮ di Chrome, lalu pilih Tambahkan ke layar utama.");
